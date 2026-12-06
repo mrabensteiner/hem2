@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" attributeFormDefault="qualified">
+    <xs:element name="project">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="title"/>
+                <xs:element name="description"/>
+                <xs:sequence id="reports" maxOccurs="unbounded">
+                    <xs:element ref="report"/>
+                </xs:sequence>
+            </xs:sequence>
+            <xs:attribute name="id"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="report">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="title"/>
+                <xs:element name="summary"/>
+                <xs:sequence id="tests" maxOccurs="unbounded">
+                    <xs:element ref="test"/>
+                </xs:sequence>
+                <xs:element ref="analysis"/>
+            </xs:sequence>
+            <xs:attribute name="id" use="optional"/>
+            <xs:attribute name="generated" type="xs:dateTime"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="test">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="description"/>
+                <xs:element name="timestamp" type="xs:dateTime"/>
+                <xs:element ref="setting" maxOccurs="unbounded"/>
+                <xs:element ref="person" maxOccurs="unbounded"/>
+                <xs:element ref="task" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation>Tasks can be strictly defined results to archive by thinking aloud test users, or more general tasks (personas/user-profiles) for heuristic evaluation experts.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="unbounded" ref="taskresult" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Task results are important for ta tests. It is not required for heuristic evaluation.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element ref="heuristic" maxOccurs="unbounded"/>
+                <xs:element ref="heuristicissue" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation>An issue is a problem or a positive finding.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element ref="questionaire" maxOccurs="unbounded" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Questionaires are normally done only for thinking aloud (TA) tests.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="unbounded" ref="questionaireresults" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Questionaires are normally done only for thinking aloud (ta) tests.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="id"/>
+            <xs:attribute ref="testtype" use="required"/>
+            <xs:attribute name="order" type="xs:integer"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:attribute name="testtype">
+        <xs:simpleType>
+            <xs:restriction base="xs:NMTOKEN">
+                <xs:enumeration value="ta"/>
+                <xs:enumeration value="he"/>
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:attribute>
+    <xs:element name="setting">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="device" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="person">
+        <xs:annotation id="doc-person">
+            <xs:documentation>A person might be a staff member, a (heuristic evaluation) expert or a (test) user. Staff members are assigned roles such as 'moderator' or 'observer'.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence id="stafforheexpert">
+                <xs:element name="name"/>
+                <xs:element name="gender"/>
+                <xs:element name="age" minOccurs="0"/>
+                <xs:choice id="descstafforheexpert" minOccurs="0">
+                    <xs:element name="role">
+                        <xs:annotation>
+                            <xs:documentation>Roles are specified for 'staff' members: e.g. observer</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:sequence id="heexpert">
+                        <xs:annotation>
+                            <xs:documentation>Education is important for test-users. (Note: not required for he-experts).</xs:documentation>
+                        </xs:annotation>
+                        <xs:element name="education"/>
+                        <xs:element name="itexperience">
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="level">
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:NMTOKEN">
+                                                <xs:enumeration value="beginner"/>
+                                                <xs:enumeration value="intermediate"/>
+                                                <xs:enumeration value="developer"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element minOccurs="0" name="description"/>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="hasusabtestexperience">
+                            <xs:simpleType>
+                                <xs:restriction base="xs:NMTOKEN">
+                                    <xs:enumeration value="YES"/>
+                                    <xs:enumeration value="NO"/>
+                                    <xs:enumeration value="UNKNOWN"/>
+                                </xs:restriction>
+                            </xs:simpleType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:choice>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="video"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="document"/>
+            </xs:sequence>
+            <xs:attribute name="persontype" use="required">
+                <xs:simpleType>
+                    <xs:restriction base="xs:NMTOKEN">
+                        <xs:enumeration value="staff"/>
+                        <xs:enumeration value="heexpert"/>
+                        <xs:enumeration value="user"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="id" type="xs:ID" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="task">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="description"/>
+                <xs:element minOccurs="0" name="prerequisite"/>
+                <xs:element minOccurs="0" name="possiblesolutionpath"/>
+                <xs:element name="endingcriteria" minOccurs="0"/>
+                <xs:element name="durationscheduled" minOccurs="0"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="xs:ID" use="required"/>
+            <xs:attribute name="order" type="xs:integer"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="taskresult">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="start" type="xs:dateTime"/>
+                <xs:element name="end" type="xs:dateTime"/>
+                <xs:element name="durationactual"/>
+                <xs:element name="completion"/>
+                <xs:element minOccurs="0" name="notice"/>
+            </xs:sequence>
+            <xs:attribute name="taskid" type="xs:IDREF" use="required"/>
+            <xs:attribute name="personid" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="heuristic">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="title"/>
+                <xs:element name="description"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="xs:ID" use="required"/>
+            <xs:attribute name="order" type="xs:integer"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="heuristicissue">
+        <xs:annotation>
+            <xs:documentation>For the list of (all) positive and negative issues (findings). Selected findings will later be extracted in the summary/analysis for the list of recommendations!.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="description"/>
+                <xs:element name="notice"/>
+                <xs:element name="direction">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="up"/>
+                            <xs:enumeration value="down"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="severity" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation>4	Catastrophic problem
+3	Serious problem
+2	Minor problem
+1	Cosmetic problem
+0	Not a problem</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="value"/>
+                        </xs:sequence>
+                        <xs:attribute name="personid" type="xs:IDREF"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="document"/>
+                <xs:element minOccurs="0" ref="codereference"/>
+            </xs:sequence>
+            <xs:attribute name="heuristicid" type="xs:IDREF" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="questionaire">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="description"/>
+                <xs:element maxOccurs="unbounded" name="question">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="description"/>
+                            <xs:element name="notice" minOccurs="0"/>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:ID" use="required"/>
+                        <xs:attribute name="order" type="xs:integer"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="questionaireresults">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="description"/>
+                <xs:element maxOccurs="unbounded" name="answerforquestion">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element maxOccurs="unbounded" name="answer">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="value"/>
+                                    </xs:sequence>
+                                    <xs:attribute name="personid" type="xs:IDREF"/>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="questionid" type="xs:IDREF" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="summary"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="device">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="title"/>
+                <xs:element name="description"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="document"/>
+            </xs:sequence>
+            <xs:attribute ref="devicetype" use="required"/>
+            <xs:attribute name="personid" type="xs:IDREF"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:attribute name="devicetype">
+        <xs:simpleType>
+            <xs:restriction base="xs:NMTOKEN">
+                <xs:enumeration value="cam"/>
+                <xs:enumeration value="location"/>
+                <xs:enumeration value="pc"/>
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:attribute>
+    <xs:element name="document">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element default="" name="description" type="xs:string"/>
+                <xs:choice maxOccurs="unbounded">
+                    <xs:element name="filename" type="xs:string"/>
+                    <xs:element name="uri" type="xs:anyURI"/>
+                </xs:choice>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="video">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element default="" name="description" type="xs:string"/>
+                <xs:choice maxOccurs="unbounded">
+                    <xs:element name="filename" type="xs:string"/>
+                    <xs:element name="uri" type="xs:anyURI"/>
+                </xs:choice>
+            </xs:sequence>
+            <xs:attribute name="id" type="xs:ID"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="videoclip">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="description"/>
+                <xs:element name="starttime"/>
+                <xs:element name="endtime"/>
+            </xs:sequence>
+            <xs:attribute name="videoid" type="xs:IDREF"/>
+            <xs:attribute name="personid" type="xs:IDREF"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="analysis">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="description"/>
+                <xs:element maxOccurs="unbounded" name="finding">
+                    <xs:annotation>
+                        <xs:documentation>Selected issues are extracted into a "List of Recommendations".</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="title"/>
+                            <xs:element name="description"/>
+                            <xs:element maxOccurs="unbounded" minOccurs="0" ref="videoclip"/>
+                            <xs:element maxOccurs="unbounded" minOccurs="0" ref="document"/>
+                        </xs:sequence>
+                        <xs:attribute name="findingtype" use="required">
+                            <xs:simpleType>
+                                <xs:restriction base="xs:NMTOKEN">
+                                    <xs:enumeration value="positive"/>
+                                    <xs:enumeration value="recommendation"/>
+                                </xs:restriction>
+                            </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="priority" type="xs:integer"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="codereference">
+        <xs:annotation>
+            <xs:documentation>The 'codereference' tag allows connecting usability isssues with parts
+                of the code of the project under test. Software developers and/or usability test
+                experts are expected to provide references from 'usability issues' to locations
+                (version/package/class/lineno) within the code, where the problem is
+                located.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:all>
+                <xs:element minOccurs="0" name="notice"/>
+            </xs:all>
+            <xs:attribute name="projectid" use="required"/>
+            <xs:attribute name="versionid" use="required"/>
+            <xs:attribute name="packageid"/>
+            <xs:attribute name="classid" use="required"/>
+            <xs:attribute name="methodid"/>
+            <xs:attribute name="lineno"/>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
