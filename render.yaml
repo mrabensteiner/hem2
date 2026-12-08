@@ -1,0 +1,56 @@
+databases:
+  - name: hem2-db
+    plan: free
+    region: frankfurt
+    databaseName: hem2_db
+    user: hem2
+    ipAllowList: []
+
+services:
+  - type: web
+    name: hem2-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: >
+      corepack enable &&
+      pnpm install --frozen-lockfile &&
+      pnpm --filter hem2-api exec prisma generate
+    startCommand: >
+      cd api &&
+      pnpm exec prisma db push --force-reset &&
+      pnpm exec prisma db seed &&
+      pnpm exec tsx src/index.ts
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: API_PORT
+        value: "10000"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hem2-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: VITE_UI_URL
+        value: https://hem2.onrender.com
+      - key: VITE_API_URL
+        value: https://hem2-api.onrender.com
+
+  - type: web
+    name: hem2
+    runtime: static
+    buildCommand: >
+      corepack enable &&
+      pnpm install --frozen-lockfile &&
+      pnpm --filter hem2-ui build-only
+    staticPublishPath: ui/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: VITE_API_URL
+        value: https://hem2-api.onrender.com
