@@ -21,7 +21,7 @@ label:has(input[type="checkbox"]) {
   display: block;
 }
 
-div:not(.list-row) > {
+div:not(.list-row) {
   div:has(> label, > input), label:has(> input), label:has(> textarea) {
     display: block;
     margin-top: 1rem;
