@@ -52,5 +52,7 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "24"
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
       - key: VITE_API_URL
         value: https://hem2-api.onrender.com
