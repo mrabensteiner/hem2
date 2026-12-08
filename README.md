@@ -8,6 +8,11 @@ Master's Thesis, Graz University of Technology
 [https://github.com/mrabensteiner/hem2](https://github.com/mrabensteiner/hem2)
 
 
+## Demo
+
+The current commit is always deployed to: https://hem2-ui.onrender.com/
+
+
 
 ## Software Installation
 
@@ -93,8 +98,8 @@ pnpm dev:ui
 The default users are:
 
 * Administrator - Username: `admin` Password: `admin`
-* Manager - Username: `manager` Password: `manager`
-* Reviewer - Username: `reviewer` Password: `reviewer`
+* Manager - Username: `manuelmanager` Password: `manuelmanager`
+* Reviewer - Username: `ronreviewer` Password: `ronreviewer`
 
 
 ## Open Ports for other Devices (Development)

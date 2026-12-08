@@ -22,16 +22,17 @@ onMounted(() => {
 
 <template>
     <section class="sticky">
-      <h1>Export Project</h1>
+      <h1>Export and Integrations</h1>
     </section>
 
     <h2>File Export</h2>
     <div>
+      <button role="button" disabled>Export UsabML</button>
       <button role="button" @click="exportJson">Export JSON</button>
       <button role="button" @click="exportReportLatex">Export TEX</button>
     </div>
 
-    <h2>Service Settings</h2>
+    <h2>Integrations</h2>
     <form @submit.prevent="exportGithub">
       <h3>GitHub</h3>
       <div>

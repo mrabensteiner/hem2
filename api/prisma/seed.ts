@@ -71,8 +71,8 @@ async function main() {
 
   let userManager = await prisma.user.create({
       data: {
-        username: "manager",
-        password: "manager",
+        username: "manuelmanager",
+        password: "manuelmanager",
         email: "man.ager@hem.com",
         firstname: "Manuel",
         lastname: "Manager",
@@ -110,8 +110,8 @@ async function main() {
 
   let reviewer3 = await prisma.user.create({
       data: {
-        username: "reviewer",
-        password: "reviewer",
+        username: "ronreviewer",
+        password: "ronreviewer",
         email: "reviewer@hem.com",
         firstname: "Ron R.",
         lastname: "Reviewer",

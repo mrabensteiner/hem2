@@ -47,7 +47,7 @@ const { edited } = useEdit();
             <td colspan="2">Rating Sets</td>
             <td>Statuses</td>
             <td>Roles</td>
-            <td>System Settings</td>
+            <td>System-Wide Settings</td>
             <td rowspan="2">Remove</td>
           </tr>
           <tr>

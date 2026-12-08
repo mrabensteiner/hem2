@@ -26,7 +26,7 @@ const { edited } = useEdit();
 
 
 <template>
-  <h1>System Settings</h1>
+  <h1>System-Wide Settings</h1>
 
   <p>
     System-wide settings can be defined here.

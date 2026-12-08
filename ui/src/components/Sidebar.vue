@@ -107,7 +107,7 @@ useEventListener('pointerup', () => {
               <li>
                 <RouterLink :to="'/project/' + project.id + '/export'">
                   <IconOpen class="icon"/>
-                  Export Project
+                  Export and Integrations
                 </RouterLink>
               </li>
             </template>
@@ -126,7 +126,7 @@ useEventListener('pointerup', () => {
         </section>
       </details>
       <details>
-        <summary>System Settings</summary>
+        <summary>Settings</summary>
         <section>
           <ul>
             <li v-if="hasPrivilege('projectViewAll') || hasPrivilege('projectEditAll')">
@@ -174,7 +174,7 @@ useEventListener('pointerup', () => {
             <li v-if="hasPrivilege('systemSettingsEdit')">
               <RouterLink to="/settings">
                 <IconSettings class="icon"/>
-                System Settings
+                System-Wide Settings
               </RouterLink>
             </li>
           </ul>
