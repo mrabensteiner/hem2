@@ -21,13 +21,6 @@ label:has(input[type="checkbox"]) {
   display: block;
 }
 
-div:not(.list-row) {
-  div:has(> label, > input), label:has(> input), label:has(> textarea) {
-    display: block;
-    margin-top: 1rem;
-  }
-}
-
 select[multiple] option:checked {
   background-color: var(--app-primary);
   color: var(--vt-c-white);

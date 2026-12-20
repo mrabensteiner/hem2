@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {ref} from "vue";
 import {RouterLink, useRoute} from "vue-router";
-import { useEventListener } from '@vueuse/core'
 import {useAuth} from "@/composables/useAuth.ts";
 import {useProjects} from "@/modules/projects/useProjects.ts";
 import IconSidebar from "@/components/icons/IconSidebar.vue";
@@ -21,39 +20,50 @@ import {apiUrl} from "@/api/url.ts";
 const WIDTH_INIT = 300;
 const WIDTH_MIN = 200;
 const WIDTH_MAX = 500;
+const WIDTH_COLLAPSE = 100;
 
 const route = useRoute();
 const active = ref<boolean>(true);
 const changingWidth = ref<boolean>(false);
 const width = ref<number>(WIDTH_INIT);
+let collapseArmed = false;
 
 const { user, isAuthenticated, hasPrivilege, logout } = useAuth();
 const { project, prevStatus, nextStatus } = useProjects();
 
 
-useEventListener('pointermove', (event: MouseEvent) => {
-  const newWidth = event.clientX;
-  if (changingWidth.value && newWidth > WIDTH_MIN && newWidth < WIDTH_MAX) {
-    width.value = newWidth;
-  } else if (changingWidth.value && newWidth < 100) {
-    width.value = WIDTH_INIT;
+function startResize(e: PointerEvent) {
+  collapseArmed = active.value;
+  active.value = true;
+  changingWidth.value = true;
+  (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+}
+
+function onResize(e: PointerEvent) {
+  if (!changingWidth.value) return;
+
+  if (e.clientX >= WIDTH_COLLAPSE) {
+    collapseArmed = true;
+    active.value = true;
+    width.value = Math.min(WIDTH_MAX, Math.max(WIDTH_MIN, e.clientX));
+  } else if (collapseArmed) {
     active.value = false;
   }
-})
+}
 
-useEventListener('pointerup', () => {
+function stopResize() {
   changingWidth.value = false;
-})
+}
 </script>
 
 
 <template>
-  <aside class="sidebar" :class="{hidden: !active, changingWidth: changingWidth}" :style="'--sidebar-width:' + width + 'px'">
+  <aside class="sidebar" :class="{hidden: !active, changingWidth: changingWidth && width > WIDTH_MIN}" :style="'--sidebar-width:' + width + 'px'">
     <label class="sidebar-toggle" title="Toggle Sidebar" v-if="isAuthenticated">
       <IconSidebar/>
       <input type="checkbox" v-model="active"/>
     </label>
-    <label class="sidebar-handle" title="Change Sidebar Width" v-if="isAuthenticated" @pointerdown.prevent="active = true; changingWidth = true">
+    <label class="sidebar-handle" title="Change Sidebar Width" v-if="isAuthenticated" @pointerdown.prevent="startResize" @pointermove="onResize" @pointerup="stopResize" @pointercancel="stopResize">
       <IconSidebar/>
     </label>
     <nav>
@@ -89,8 +99,8 @@ useEventListener('pointerup', () => {
                 Rate Findings
               </RouterLink>
             </li>
-            <li>
-              <RouterLink v-if="hasPrivilege('manager', project)" :to="'/project/' + project.id + '/ratings'">
+            <li v-if="hasPrivilege('manager', project)">
+              <RouterLink :to="'/project/' + project.id + '/ratings'">
                 <IconTable class="icon"/>
                 Rating Overview
               </RouterLink>
@@ -159,7 +169,7 @@ useEventListener('pointerup', () => {
                 Statuses
               </RouterLink>
             </li>
-            <li v-if="hasPrivilege('heuristicSetEditOwn') | hasPrivilege('heuristicSetEditAll')">
+            <li v-if="hasPrivilege('heuristicSetEditOwn') || hasPrivilege('heuristicSetEditAll')">
               <RouterLink to="/heuristics">
                 <IconSettings class="icon"/>
                 Heuristics
@@ -221,7 +231,7 @@ body:has(aside.changingWidth) {
   aside,
   aside label.sidebar-toggle,
   aside label.sidebar-handle {
-    transition: all .3s ease;
+    transition: none;
   }
 }
 </style>
@@ -231,7 +241,7 @@ label.sidebar-toggle {
   height: 2rem;
   width: 2rem;
   padding: .5rem;
-  border-radius: 0 1rem 1rem 0;
+  border-radius: 1rem 0 0 1rem;
 
   background-color: var(--color-background-mute);
   font-size: .5rem;
@@ -239,8 +249,9 @@ label.sidebar-toggle {
 
   position: absolute;
   top: 2rem;
-  left: calc(var(--sidebar-width) - .5rem);
+  left: calc(var(--sidebar-width) - .25rem);
   z-index: 1;
+  transform: rotate(-180deg);
 
   transition: .2s all ease;
 
@@ -253,7 +264,7 @@ label.sidebar-toggle {
   &:has(input:checked) {
     left: calc(var(--sidebar-width) - 1rem);
     border-radius: 1rem 1rem;
-    transform: rotate(-180deg);
+    transform: rotate(0deg);
   }
 
   input {
