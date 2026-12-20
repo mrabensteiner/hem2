@@ -232,7 +232,8 @@ async function main() {
             user: {connect: {id: reviewer1.id}},
             title: "Video on the Start Page",
             description: "The start page has a muted video that starts automatically.",
-            remarks: "Can be done better",
+            recommendation: "Let it be controlled by the user",
+            reproduction: "Writing details about where it can be found here...",
             images: {
               create: {
                 filename: "tugraz.png",
@@ -244,7 +245,8 @@ async function main() {
             user: {connect: {id: reviewer1.id}},
             title: "Study Programs",
             description: "This is the second item in the list.",
-            remarks: "Writing details about the location here...",
+            recommendation: "Can be done better",
+            reproduction: "Writing details about the location here...",
             images: {
               create: {
                 filename: "studydata.png",

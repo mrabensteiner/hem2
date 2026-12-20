@@ -5,14 +5,19 @@ import {useAuth} from "@/composables/useAuth.ts";
 import PasswordInput from "@/components/PasswordInput.vue";
 
 const router = useRouter();
-const { login, isLoading, error } = useAuth();
+const { login, isLoading, user } = useAuth();
 
 const username = ref('');
 const password = ref('');
 
 async function handleLogin() {
   await login({ username: username.value, password: password.value });
-  router.push('/projects');
+
+  if (!user.value.role.projectHidePersonal) {
+    router.push('/projects');
+  } else {
+    router.push('/users');
+  }
 }
 </script>
 

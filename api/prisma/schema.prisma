@@ -96,28 +96,29 @@ model Project {
 }
 
 model Finding {
-  id          String       @id @unique @default(nanoid(10))
-  project     Project      @relation(fields: [projectId], references: [id])
-  title       String       @default("")
-  description String       @default("")
-  remarks     String       @default("")
-  images      Image[]
-  user        User[]
-  heuristics  Heuristic[]
-  rating      Rating?      @relation(fields: [ratingId], references: [id])
-  projectId   String
-  ratingId    String?
-  updatedat   DateTime?    @default(now()) @updatedAt
-  createdat   DateTime?    @default(now())
-  userRatings UserRating[]
-  reviewed    Boolean      @default(false)
-  positive    Boolean      @default(false)
-  mergedToId  String?
-  mergedTo    Finding?     @relation("merge", fields: [mergedToId], references: [id])
-  mergedFrom  Finding[]    @relation("merge")
-  githubLink  String       @default("")
-  gitlabLink  String       @default("")
-  otherLink   String       @default("")
+  id             String       @id @unique @default(nanoid(10))
+  project        Project      @relation(fields: [projectId], references: [id])
+  title          String       @default("")
+  description    String       @default("")
+  reproduction   String       @default("")
+  recommendation String       @default("")
+  images         Image[]
+  user           User[]
+  heuristics     Heuristic[]
+  rating         Rating?      @relation(fields: [ratingId], references: [id])
+  projectId      String
+  ratingId       String?
+  updatedat      DateTime?    @default(now()) @updatedAt
+  createdat      DateTime?    @default(now())
+  userRatings    UserRating[]
+  reviewed       Boolean      @default(false)
+  positive       Boolean      @default(false)
+  mergedToId     String?
+  mergedTo       Finding?     @relation("merge", fields: [mergedToId], references: [id])
+  mergedFrom     Finding[]    @relation("merge")
+  githubLink     String       @default("")
+  gitlabLink     String       @default("")
+  otherLink      String       @default("")
 }
 
 model UserRating {
@@ -194,12 +195,12 @@ model Rating {
 }
 
 model Image {
-  id        String   @id @unique @default(nanoid(8))
+  id        String    @id @unique @default(nanoid(8))
   filename  String
   path      String
-  user      User?    @relation(fields: [userId], references: [id])
-  userId    String?  @unique
-  project   Project? @relation(fields: [projectId], references: [id])
-  projectId String?  @unique
+  user      User?     @relation(fields: [userId], references: [id])
+  userId    String?   @unique
+  project   Project?  @relation(fields: [projectId], references: [id])
+  projectId String?   @unique
   findings  Finding[]
 }

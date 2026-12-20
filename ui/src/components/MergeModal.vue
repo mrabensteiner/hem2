@@ -97,14 +97,24 @@ defineExpose({
             <td>{{findingRight.description}}</td>
           </tr>
           <tr class="title">
-            <th colspan="5">Remarks</th>
+            <th colspan="5">Reproduction</th>
           </tr>
           <tr>
-            <td>{{findingLeft.remarks}}</td>
-            <td><button type="button" @click="append(Origin.LEFT, 'remarks')">></button></td>
-            <td><textarea v-model="findingMerge.remarks"/></td>
-            <td><button type="button" @click="append(Origin.RIGHT, 'remarks')"><</button></td>
-            <td>{{findingRight.remarks}}</td>
+            <td>{{findingLeft.reproduction}}</td>
+            <td><button type="button" @click="append(Origin.LEFT, 'reproduction')">></button></td>
+            <td><textarea v-model="findingMerge.reproduction"/></td>
+            <td><button type="button" @click="append(Origin.RIGHT, 'reproduction')"><</button></td>
+            <td>{{findingRight.reproduction}}</td>
+          </tr>
+          <tr class="title">
+            <th colspan="5">Recommendation</th>
+          </tr>
+          <tr>
+            <td>{{findingLeft.recommendation}}</td>
+            <td><button type="button" @click="append(Origin.LEFT, 'recommendation')">></button></td>
+            <td><textarea v-model="findingMerge.recommendation"/></td>
+            <td><button type="button" @click="append(Origin.RIGHT, 'recommendation')"><</button></td>
+            <td>{{findingRight.recommendation}}</td>
           </tr>
           <tr class="title">
             <th colspan="5">Heuristics</th>

@@ -126,9 +126,14 @@ function save() {
       <p v-else-if="finding.description.length">{{finding.description}}</p>
       <p v-else>-</p>
 
-      <label>Remarks</label>
-      <textarea v-if="isEditing" v-model="finding.remarks"/>
-      <p v-else-if="finding.remarks.length">{{finding.remarks}}</p>
+      <label>Reproduction</label>
+      <textarea v-if="isEditing" v-model="finding.reproduction"/>
+      <p v-else-if="finding.reproduction.length">{{finding.reproduction}}</p>
+      <p v-else>-</p>
+
+      <label>Recommendation</label>
+      <textarea v-if="isEditing" v-model="finding.recommendation"/>
+      <p v-else-if="finding.recommendation.length">{{finding.recommendation}}</p>
       <p v-else>-</p>
 
       <Thumbnails :images="finding.images" v-model="editedFinding.imageIds"/>

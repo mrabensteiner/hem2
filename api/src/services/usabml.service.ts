@@ -62,7 +62,7 @@ async function exportProject(projectId: string, user: any): Promise<string> {
     for (const h of assigned) {
       const issue = test.ele("heuristicissue", h ? {heuristicid: id("h", h.id)} : {});
       issue.ele("description").txt(`${f.title}\n${f.description}`);
-      issue.ele("notice").txt(f.remarks);
+      issue.ele("notice").txt(f.recommendation);
       issue.ele("direction").txt(f.positive ? "up" : "down");
 
       if (f.userRatings.length) {

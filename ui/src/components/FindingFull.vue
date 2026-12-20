@@ -44,8 +44,11 @@ const { finding } = defineProps<{
       <label>Description:&nbsp;</label>
       <p>{{ finding.description }}</p>
 
-      <label>Remarks or Recommendations:</label>
-      <p>{{ finding.remarks }}</p>
+      <label>Reproduction: </label>
+      <p>{{ finding.reproduction }}</p>
+
+      <label>Recommendation:</label>
+      <p>{{ finding.recommendation }}</p>
     </div>
     <div class="col-3">
 

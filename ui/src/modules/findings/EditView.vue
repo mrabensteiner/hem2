@@ -74,8 +74,12 @@ const { edited } = useEdit();
       <textarea type="text" placeholder="Description" v-model="finding.description"></textarea>
     </div>
     <div>
-      <label>Remarks or Recommendations</label>
-      <textarea type="text" placeholder="Remarks or Recommendations" v-model="finding.remarks"></textarea>
+      <label>Reproduction</label>
+      <textarea type="text" placeholder="Reproduction" v-model="finding.reproduction"></textarea>
+    </div>
+    <div>
+      <label>Recommendation</label>
+      <textarea type="text" placeholder="Recommendation" v-model="finding.recommendation"></textarea>
     </div>
     <div v-if="hasPrivilege('ratingEdit', finding?.project)">
       <label>Personal Rating</label>
