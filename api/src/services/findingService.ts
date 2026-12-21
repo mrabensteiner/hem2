@@ -33,6 +33,7 @@ async function getById(id: string, user: any) {
       user: { include: { UserInProject: true }},
       project: { include: {
           ratingset: { include: { ratings: true } },
+          positiveratingset: { include: { ratings: true } },
           heuristicset: { include: { heuristics: true } },
           status: true,
           logo: true
@@ -66,6 +67,7 @@ async function getRandom(pid: string, user: any) {
       user: { include: { UserInProject: true }},
       project: { include: {
           ratingset: { include: { ratings: true } },
+          positiveratingset: { include: { ratings: true } },
           heuristicset: { include: { heuristics: true } },
           logo: true
         }},
@@ -110,6 +112,7 @@ async function create(data: any, user: any) {
       project: {
         include: {
           ratingset: { include: { ratings: true } },
+          positiveratingset: { include: { ratings: true } },
           heuristicset: { include: { heuristics: true } },
         }
       },
@@ -165,6 +168,7 @@ async function update(data: any, user: any) {
       description: data.description,
       reproduction: data.reproduction,
       recommendation: data.recommendation,
+      positive: data.positive,
       reviewed: reviewed,
       heuristics: { set: [...data.heuristics.map((hid: string) => ({id: hid}))] },
       user: { set: authors },
@@ -176,6 +180,7 @@ async function update(data: any, user: any) {
       user: { include: { UserInProject: true }},
       project: { include: {
           ratingset: { include: { ratings: true } },
+          positiveratingset: { include: { ratings: true } },
           heuristicset: { include: { heuristics: true } },
           logo: true
         }},

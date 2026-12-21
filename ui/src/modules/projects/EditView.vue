@@ -100,9 +100,27 @@ const { edited } = useEdit();
     </div>
 
     <div>
-      <label for="rating">Rating Set</label>
+      <label for="rating">Negative Rating Set</label>
       <select id="rating" v-model="project.ratingsetId" required>
-        <option v-for="s in ratingSets" :key="s.id" :value="s.id">
+        <option v-for="s in ratingSets.filter((fs: any) => fs.type === 'NEGATIVE')" :key="s.id" :value="s.id">
+          {{ s.title }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label for="positiveFindings">Positive Findings</label>
+      <select id="positiveFindings" v-model="project.positiveFindings" required>
+        <option value="DISABLED">No</option>
+        <option value="FLAG">Flag only</option>
+        <option value="RATING">Rating set (set below)</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="positiverating">Positive Rating Set</label>
+      <select id="positiverating" v-model="project.positiveratingsetId" required :disabled="project.positiveFindings !== 'RATING'">
+        <option v-for="s in ratingSets.filter((fs: any) => fs.type === 'POSITIVE')" :key="s.id" :value="s.id">
           {{ s.title }}
         </option>
       </select>

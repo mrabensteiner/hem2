@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, watch } from 'vue';
+import {computed, onMounted, watch} from 'vue';
 import { useFindings } from "@/modules/findings/useFindings.ts";
 import {useRoute, useRouter} from "vue-router";
 import FindingFull from "@/components/FindingFull.vue";
@@ -27,6 +27,10 @@ onMounted(() => {
     router.replace({params: {id: finding.value.id}})
   );
 });
+
+const ratingSet = computed(() =>
+  finding.value.positive ? finding.value.project?.positiveratingset : finding.value.project?.ratingset
+)
 
 watch(
   () => route.params.id,
@@ -65,7 +69,7 @@ function save(event: SubmitEvent) {
     <form @submit.prevent="save">
       <h3>Rate</h3>
       <div class="ratingbuttons">
-        <label v-for="r in finding.project?.ratingset.ratings" :style="'--main-bg-color:'+ r.color + ';--main-text-color:'+ r.textcolor">
+        <label v-for="r in ratingSet?.ratings" :style="'--main-bg-color:'+ r.color + ';--main-text-color:'+ r.textcolor">
           <input type="radio" name="rating" :value="r.id" v-model="userRating">
           <span>{{r.title}}</span>
         </label>

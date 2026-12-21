@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted } from 'vue';
+import {computed, onMounted} from 'vue';
 import { useFindings } from "@/modules/findings/useFindings.ts";
 import {useRoute, useRouter} from "vue-router";
 import Chip from "@/components/Chip.vue";
@@ -24,6 +24,14 @@ const {
 onMounted(() => {
   loadNewFinding(route.params.pid as string);
 });
+
+const ratingSet = computed(() =>
+  finding.value.positive ? finding.value.project?.positiveratingset : finding.value.project?.ratingset
+);
+
+const showRating = computed(() =>
+  !finding.value.positive || finding.value.project?.positiveFindings === 'RATING'
+);
 
 async function save(reload: boolean = false) {
   await createFinding();
@@ -61,18 +69,22 @@ async function save(reload: boolean = false) {
       <label>Recommendation</label>
       <textarea type="text" placeholder="Recommendation" v-model="finding.recommendation"/>
     </div>
-    <div v-if="hasPrivilege('ratingEdit', finding?.project)">
+    <div v-if="finding.project?.positiveFindings !== 'DISABLED'">
+      <label>Positive Finding</label>
+      <label><input type="checkbox" v-model="finding.positive"/> Positive Finding</label>
+    </div>
+    <div v-if="showRating && hasPrivilege('ratingEdit', finding?.project)">
       <label>Personal Rating</label>
       <select v-model="finding.personalRating">
         <option value="">-</option>
-        <option v-for="h in finding.project?.ratingset.ratings" :value="h.id"><Chip :chip="h"/></option>
+        <option v-for="h in ratingSet?.ratings" :value="h.id"><Chip :chip="h"/></option>
       </select>
     </div>
-    <div v-if="hasPrivilege('manager', finding?.project)">
+    <div v-if="showRating && hasPrivilege('manager', finding?.project)">
       <label>Final Rating</label>
       <select v-model="finding.ratingId" name="ratingId">
         <option>-</option>
-        <option v-for="r in finding.project?.ratingset.ratings" :value="r.id"><Chip :chip="r"/></option>
+        <option v-for="r in ratingSet?.ratings" :value="r.id"><Chip :chip="r"/></option>
       </select>
     </div>
     <div v-if="projectUsers.length && hasPrivilege('manager', finding?.project)">

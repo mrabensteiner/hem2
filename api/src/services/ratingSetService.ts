@@ -80,6 +80,7 @@ async function update(data: any, user: any) {
     data: {
       title: data.title,
       description: data.description,
+      type: data.type,
       userId: data.userId
     },
     include: {

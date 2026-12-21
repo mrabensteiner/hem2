@@ -19,6 +19,17 @@ enum projectRole {
   MEMBER
 }
 
+enum RatingType {
+  NEGATIVE
+  POSITIVE
+}
+
+enum PositiveFindings {
+  DISABLED
+  FLAG
+  RATING
+}
+
 model Role {
   id                  String  @id @unique @default(nanoid(8))
   title               String  @default("")
@@ -72,27 +83,30 @@ model UserInProject {
 }
 
 model Project {
-  id             String          @id @unique @default(nanoid(8))
-  status         Status          @relation(fields: [statusId], references: [id])
-  title          String          @default("")
-  description    String          @default("")
-  logo           Image?
-  updatedat      DateTime?       @default(now()) @updatedAt
-  createdat      DateTime?       @default(now())
-  heuristicset   HeuristicSet?   @relation(fields: [heuristicsetId], references: [id])
-  ratingset      RatingSet?      @relation(fields: [ratingsetId], references: [id])
-  statusId       String
-  heuristicsetId String?
-  ratingsetId    String?
-  UserInProject  UserInProject[]
-  Findings       Finding[]
-  githubToken    String          @default("")
-  githubRepo     String          @default("")
-  githubUser     String          @default("")
-  gitlabHost     String          @default("")
-  gitlabToken    String          @default("")
-  gitlabRepo     String          @default("")
-  gitlabUser     String          @default("")
+  id                  String           @id @unique @default(nanoid(8))
+  status              Status           @relation(fields: [statusId], references: [id])
+  title               String           @default("")
+  description         String           @default("")
+  logo                Image?
+  updatedat           DateTime?        @default(now()) @updatedAt
+  createdat           DateTime?        @default(now())
+  ratingset           RatingSet?       @relation("negative", fields: [ratingsetId], references: [id])
+  ratingsetId         String?
+  positiveFindings    PositiveFindings @default(DISABLED)
+  positiveratingset   RatingSet?       @relation("positive", fields: [positiveratingsetId], references: [id])
+  positiveratingsetId String?
+  heuristicset        HeuristicSet?    @relation(fields: [heuristicsetId], references: [id])
+  heuristicsetId      String?
+  statusId            String
+  UserInProject       UserInProject[]
+  Findings            Finding[]
+  githubToken         String           @default("")
+  githubRepo          String           @default("")
+  githubUser          String           @default("")
+  gitlabHost          String           @default("")
+  gitlabToken         String           @default("")
+  gitlabRepo          String           @default("")
+  gitlabUser          String           @default("")
 }
 
 model Finding {
@@ -171,13 +185,15 @@ model Heuristic {
 }
 
 model RatingSet {
-  id          String    @id @unique @default(nanoid(8))
-  title       String    @default("")
-  description String    @default("")
-  project     Project[]
-  ratings     Rating[]
-  user        User?     @relation(fields: [userId], references: [id])
-  userId      String?
+  id             String     @id @unique @default(nanoid(8))
+  title          String     @default("")
+  type           RatingType @default(NEGATIVE)
+  description    String     @default("")
+  project        Project[]  @relation("negative")
+  projectPostive Project[]  @relation("positive")
+  ratings        Rating[]
+  user           User?      @relation(fields: [userId], references: [id])
+  userId         String?
 }
 
 model Rating {

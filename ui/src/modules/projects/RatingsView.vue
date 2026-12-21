@@ -45,6 +45,8 @@ function save() {
       </div>
       <button><IconSave class="icon"/> Save</button>
     </section>
+
+    <h2>Positive</h2>
     <table>
       <thead>
         <tr>
@@ -55,7 +57,43 @@ function save() {
         </tr>
       </thead>
       <tbody>
-      <tr v-for="f in findings">
+      <tr v-for="f in findings.filter((ff: any) => ff.positive)">
+        <td><RouterLink :to="'./findings/' + f.id" >{{f.title}}</RouterLink></td>
+        <td class="right" v-for="r in f.rpu" :title="r.title">
+          {{r.value}}
+        </td>
+        <td class="right">
+          {{f.totalRating}}
+          <button
+            type="button"
+            @click="f.ratingId = f.calculatedRatingId"
+            :disabled="f.totalRating == '-' || f.ratingId == f.calculatedRatingId"
+            :title="f.totalRating == '-' ? 'No calculated value' : f.ratingId == f.calculatedRatingId ? 'Aggregated rating is the same as calculated.' : 'Take the calculated value.'">
+            <IconTable class="icon"/> >>
+          </button>
+        </td>
+        <td>
+          <select class="flex-1" v-model="f.ratingId">
+            <option :value="null">None</option>
+            <option v-for="r in project.ratingset.ratings" :value="r.id">{{r.title}} ({{r.value}})</option>
+          </select>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+    <h2>Negative</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th class="right" v-for="m in members">{{users.find(u => u.id == m).shortname}}</th>
+          <th class="right">Calculated Mean</th>
+          <th>Aggregated</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr v-for="f in findings.filter((ff: any) => !ff.positive)">
         <td><RouterLink :to="'./findings/' + f.id" >{{f.title}}</RouterLink></td>
         <td class="right" v-for="r in f.rpu" :title="r.title">
           {{r.value}}

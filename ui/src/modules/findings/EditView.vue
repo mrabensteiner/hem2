@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {onMounted} from 'vue';
+import {computed, onMounted} from 'vue';
 import { useFindings } from "@/modules/findings/useFindings.ts";
 import router from "@/router";
 import {useRoute} from "vue-router";
@@ -29,6 +29,14 @@ const {
 onMounted(() => {
   loadFinding(route.params.id as string, true);
 });
+
+const ratingSet = computed(() =>
+  finding.value.positive ? finding.value.project?.positiveratingset : finding.value.project?.ratingset
+)
+
+const showRating = computed(() =>
+  !finding.value.positive || finding.value.project?.positiveFindings === 'RATING'
+);
 
 async function save() {
   await saveFinding();
@@ -81,19 +89,23 @@ const { edited } = useEdit();
       <label>Recommendation</label>
       <textarea type="text" placeholder="Recommendation" v-model="finding.recommendation"></textarea>
     </div>
-    <div v-if="hasPrivilege('ratingEdit', finding?.project)">
+    <div v-if="finding.project?.positiveFindings !== 'DISABLED'">
+      <label>Positive Finding</label>
+      <label><input type="checkbox" v-model="finding.positive"/> Positive Finding</label>
+    </div>
+    <div v-if="showRating && hasPrivilege('ratingEdit', finding?.project)">
       <label>Personal Rating</label>
       <select v-model="finding.personalRating">
         <option value="">-</option>
-        <option v-for="h in finding.project?.ratingset.ratings" :value="h.id"><Chip :chip="h"/></option>
+        <option v-for="h in ratingSet?.ratings" :value="h.id"><Chip :chip="h"/></option>
       </select>
     </div>
     <template v-if="hasPrivilege('manager', finding?.project)">
-      <div>
+      <div v-if="showRating">
         <label>Final Rating</label>
         <select v-model="finding.ratingId" name="ratingId">
           <option value="">-</option>
-          <option v-for="h in finding.project?.ratingset.ratings" :value="h.id"><Chip :chip="h"/></option>
+          <option v-for="h in ratingSet?.ratings" :value="h.id"><Chip :chip="h"/></option>
         </select>
       </div>
       <div>

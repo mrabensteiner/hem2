@@ -199,11 +199,31 @@ async function main() {
         title: "Andrews' Severity Rating",
         ratings: {
           create: [
-            { title: "Not a Problem at all", color: "#007700", textcolor: "white", value: 1 },
-            { title: "Cosmetic Problem only", color: "#0670ac", textcolor: "white", value: 2 },
-            { title: "Minor Problem", color: "#e7a711", textcolor: "white", value: 3 },
-            { title: "Major Problem", color: "#c31111", textcolor: "white", value: 4 },
-            { title: "Catastrophic Problem", color: "#b70693", textcolor: "white", value: 5 },
+            { title: "Not a Problem at all", color: "#8888cc", textcolor: "white", value: 0 },
+            { title: "Cosmetic Problem only", color: "#0670ac", textcolor: "white", value: 1 },
+            { title: "Minor Problem", color: "#e7a711", textcolor: "white", value: 2 },
+            { title: "Major Problem", color: "#c31111", textcolor: "white", value: 3 },
+            { title: "Catastrophic Problem", color: "#b70693", textcolor: "white", value: 4 },
+          ]
+        }
+      },
+      include: {
+        ratings: true
+      }
+    }
+  );
+  let positiveRatingSet = await prisma.ratingSet.create({
+      data: {
+        // https://cdn.isds.tugraz.at/hci/reports/ss2023/g5-09-kastner/he/he.html
+        title: "Andrews' Positivity Rating",
+        type: "POSITIVE",
+        ratings: {
+          create: [
+            { title: "Not a Positive", color: "#aabbaa", textcolor: "white", value: 0 },
+            { title: "Cosmetic Positive", color: "#00aa00", textcolor: "white", value: 1 },
+            { title: "Minor Positive", color: "#009900", textcolor: "white", value: 2 },
+            { title: "Major Positive", color: "#007700", textcolor: "white", value: 3 },
+            { title: "Extremely Positive", color: "#004400", textcolor: "white", value: 4 },
           ]
         }
       },
@@ -219,7 +239,9 @@ async function main() {
       description: "This is an evaluation example of the web site tugraz.at",
       statusId: status.id,
       heuristicsetId: heuristicSet.id,
+      positiveFindings: "RATING",
       ratingsetId: ratingSet.id,
+      positiveratingsetId: positiveRatingSet.id,
       logo: {
         create: {
           filename: "tugraz.svg",
@@ -278,7 +300,8 @@ async function main() {
             user: {connect: {id: reviewer3.id}},
             title: "Positive Finding",
             description: "Some things are done well.",
-            positive: true
+            positive: true,
+            reviewed: true
           }
         ]
       }
@@ -380,6 +403,14 @@ async function main() {
     data: {
       heuristics: {connect: {id: heuristicSet.heuristics[4]?.id}},
       rating: {connect: {id: ratingSet.ratings[3]?.id}}
+    }
+  });
+
+  await prisma.finding.update({
+    where: {id: project.Findings[6]?.id},
+    data: {
+      heuristics: {connect: {id: heuristicSet.heuristics[4]?.id}},
+      rating: {connect: {id: positiveRatingSet.ratings[3]?.id}}
     }
   });
 

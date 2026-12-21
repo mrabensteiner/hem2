@@ -92,6 +92,15 @@ input[type="text"], input[type="password"], select, textarea {
       Description
       <textarea v-model="ratingSet.description"/>
     </label>
+    <div>
+      <label>
+        Type
+        <select v-model="ratingSet.type">
+          <option value="NEGATIVE">Negative</option>
+          <option value="POSITIVE">Positive</option>
+        </select>
+      </label>
+    </div>
     <div v-if="hasPrivilege('ratingSetEditAll')">
       <label>
         Owner (Can edit on its own, not shown to others)

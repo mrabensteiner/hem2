@@ -5,6 +5,7 @@ const projectIncludeFull = {
   UserInProject: { include: { user: true }},
   heuristicset: { include: { heuristics: true }},
   ratingset: { include: { ratings: true }},
+  positiveratingset: { include: { ratings: true }},
   status: true,
   logo: true,
   Findings: { include: { user: true, heuristics: true , rating: true, userRatings: true, images: true, mergedFrom: true }}
@@ -20,6 +21,7 @@ async function getAll(user: any): Promise<any> {
       UserInProject: { include: { user: true } },
       heuristicset: true,
       ratingset: true,
+      positiveratingset: true,
       status: true,
       logo: true,
       _count: { select: { Findings: true } }
@@ -63,6 +65,8 @@ async function create(data: any) {
   delete data.members;
   delete data.managers;
 
+  // TODO: check positive rating set
+
   const project = await prisma.project.create({
     data: data,
     include: projectIncludeFull
@@ -102,6 +106,8 @@ async function update(data: any) {
     ]
   })
 
+  // TODO: check positive rating set
+
   let project = await prisma.project.update({
     where: { id: data.id },
     data: {
@@ -109,6 +115,8 @@ async function update(data: any) {
       description: data.description,
       heuristicsetId: data.heuristicsetId,
       ratingsetId: data.ratingsetId,
+      positiveratingsetId: data.positiveratingsetId,
+      positiveFindings: data.positiveFindings,
       statusId: data.statusId
     },
     include: projectIncludeFull
