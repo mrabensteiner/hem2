@@ -13,14 +13,13 @@ services:
     plan: free
     region: frankfurt
     buildCommand: >
-      corepack enable &&
-      pnpm install --frozen-lockfile &&
-      pnpm --filter hem2-api exec prisma generate
+      corepack pnpm install --frozen-lockfile &&
+      corepack pnpm --filter hem2-api exec prisma generate
     startCommand: >
       cd api &&
-      pnpm exec prisma db push --force-reset &&
-      pnpm exec prisma db seed &&
-      pnpm exec tsx src/index.ts
+      corepack pnpm exec prisma db push --force-reset &&
+      corepack pnpm exec prisma db seed &&
+      corepack pnpm exec tsx src/index.ts
     envVars:
       - key: NODE_VERSION
         value: "24"
@@ -41,9 +40,8 @@ services:
     name: hem2-ui
     runtime: static
     buildCommand: >
-      corepack enable &&
-      pnpm install --frozen-lockfile &&
-      pnpm --filter hem2-ui build-only
+      corepack pnpm install --frozen-lockfile &&
+      corepack pnpm --filter hem2-ui build-only
     staticPublishPath: ui/dist
     routes:
       - type: rewrite
